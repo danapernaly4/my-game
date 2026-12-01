@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн мобильного приложения «Доставка еды»</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header__inner">
+      <a class="logo" href="#hero">foodie<span>.</span></a>
+      <nav class="nav">
+        <a href="#about">О проекте</a>
+        <a href="#screens">Экраны</a>
+        <a href="#flow">Сценарий</a>
+        <a href="#palette">Стиль</a>
+        <a href="#calc">Доставка</a>
+        <a href="#contact">Связь</a>
+      </nav>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Сменить тему">
+        <span id="themeIcon">◐</span> Тема
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Главный экран сайта -->
+    <section class="hero" id="hero">
+      <div class="hero__text">
+        <p class="tag">Дизайн-проект · 2026</p>
+        <h1>Мобильное приложение <span>«Доставка еды»</span></h1>
+        <p class="lead">
+          Концепция, пользовательский сценарий и визуальный стиль приложения,
+          в котором заказ еды занимает меньше минуты: от выбора блюда
+          до отслеживания курьера на карте.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#screens">Смотреть экраны</a>
+          <a class="btn btn--ghost" href="#palette">Палитра и шрифты</a>
+        </div>
+        <ul class="metrics">
+          <li><b>6</b><span>экранов</span></li>
+          <li><b>3</b><span>шага заказа</span></li>
+          <li><b>12</b><span>компонентов</span></li>
+        </ul>
+      </div>
+      <div class="hero__phone">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="screen screen--home is-active">
+            <div class="screen__top">
+              <p class="screen__city">Алматы, ул. Абая 15</p>
+              <p class="screen__hello">Что закажем сегодня?</p>
+            </div>
+            <div class="chips">
+              <span class="chip is-on">Все</span>
+              <span class="chip">Пицца</span>
+              <span class="chip">Суши</span>
+              <span class="chip">Десерты</span>
+            </div>
+            <div class="dish">
+              <div class="dish__pic dish__pic--1">🍕</div>
+              <div class="dish__info">
+                <b>Пицца «Маргарита»</b>
+                <span>40 мин · 2 200 ₸</span>
+              </div>
+              <button class="dish__add" type="button">+</button>
+            </div>
+            <div class="dish">
+              <div class="dish__pic dish__pic--2">🍣</div>
+              <div class="dish__info">
+                <b>Сет «Токио»</b>
+                <span>35 мин · 4 500 ₸</span>
+              </div>
+              <button class="dish__add" type="button">+</button>
+            </div>
+            <div class="dish">
+              <div class="dish__pic dish__pic--3">🍰</div>
+              <div class="dish__info">
+                <b>Чизкейк</b>
+                <span>25 мин · 1 400 ₸</span>
+              </div>
+              <button class="dish__add" type="button">+</button>
+            </div>
+            <div class="tabbar">
+              <span class="is-on">Главная</span><span>Поиск</span><span>Заказы</span><span>Профиль</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. О проекте -->
+    <section class="about" id="about">
+      <h2 class="section-title">О проекте</h2>
+      <p class="section-sub">Задача дизайна — сократить путь от «хочу есть» до «заказ принят».</p>
+      <div class="cards">
+        <article class="card">
+          <span class="card__icon">01</span>
+          <h3>Цель</h3>
+          <p>Создать простой и предсказуемый интерфейс заказа еды, в котором
+             пользователь выполняет оформление за три шага и не теряется в фильтрах.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon">02</span>
+          <h3>Аудитория</h3>
+          <p>Городские жители 18–45 лет, заказывающие еду со смартфона
+             в обеденный перерыв или вечером после работы.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon">03</span>
+          <h3>Принципы</h3>
+          <p>Крупные зоны нажатия, один акцентный цвет, понятные состояния
+             доставки и минимум отвлекающих элементов на каждом экране.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Экраны приложения -->
+    <section class="screens" id="screens">
+      <h2 class="section-title">Экраны приложения</h2>
+      <p class="section-sub">Нажмите на название экрана, чтобы посмотреть макет.</p>
+      <div class="screens__layout">
+        <div class="screens__tabs" id="screenTabs">
+          <button class="tab is-on" type="button" data-screen="onboarding">1. Знакомство</button>
+          <button class="tab" type="button" data-screen="home">2. Каталог</button>
+          <button class="tab" type="button" data-screen="dish">3. Карточка блюда</button>
+          <button class="tab" type="button" data-screen="cart">4. Корзина</button>
+          <button class="tab" type="button" data-screen="checkout">5. Оформление</button>
+          <button class="tab" type="button" data-screen="track">6. Отслеживание</button>
+        </div>
+        <div class="screens__phone">
+          <div class="phone phone--big">
+            <div class="phone__notch"></div>
+            <div class="screen screen--onboarding is-active" data-screen="onboarding">
+              <div class="onb__logo">foodie<span>.</span></div>
+              <p class="onb__title">Вкусная еда<br>за 30 минут</p>
+              <p class="onb__text">Более 400 ресторанов города, оплата картой
+                и отслеживание курьера на карте.</p>
+              <button class="btn btn--primary btn--wide" type="button">Начать</button>
+              <p class="onb__skip">У меня есть аккаунт</p>
+            </div>
+
+            <div class="screen screen--home" data-screen="home">
+              <div class="screen__top">
+                <p class="screen__city">Алматы, ул. Абая 15</p>
+                <p class="screen__hello">Что закажем сегодня?</p>
+              </div>
+              <div class="chips">
+                <span class="chip is-on">Все</span>
+                <span class="chip">Пицца</span>
+                <span class="chip">Суши</span>
+                <span class="chip">Десерты</span>
+              </div>
+              <div class="dish">
+                <div class="dish__pic dish__pic--1">🍕</div>
+                <div class="dish__info"><b>Пицца «Маргарита»</b><span>40 мин · 2 200 ₸</span></div>
+                <button class="dish__add" type="button">+</button>
+              </div>
+              <div class="dish">
+                <div class="dish__pic dish__pic--2">🍣</div>
+                <div class="dish__info"><b>Сет «Токио»</b><span>35 мин · 4 500 ₸</span></div>
+                <button class="dish__add" type="button">+</button>
+              </div>
+              <div class="dish">
+                <div class="dish__pic dish__pic--3">🍰</div>
+                <div class="dish__info"><b>Чизкейк</b><span>25 мин · 1 400 ₸</span></div>
+                <button class="dish__add" type="button">+</button>
+              </div>
+            </div>
+
+            <div class="screen screen--dish" data-screen="dish">
+              <div class="dish__photo">🍕</div>
+              <div class="dish__sheet">
+                <p class="screen__city">Пицца · Итальянская кухня</p>
+                <b class="dish__name">Пицца «Маргарита»</b>
+                <p class="dish__desc">Томатный соус, моцарелла, базилик, оливковое масло</p>
+                <div class="row"><span class="chip is-on">26 см</span><span class="chip">30 см</span></div>
+                <p class="dish__price">2 200 ₸</p>
+                <button class="btn btn--primary btn--wide" type="button">В корзину</button>
+              </div>
+            </div>
+
+            <div class="screen screen--cart" data-screen="cart">
+              <p class="screen__hello">Корзина</p>
+              <div class="dish">
+                <div class="dish__pic dish__pic--1">🍕</div>
+                <div class="dish__info"><b>Маргарита, 26 см</b><span>1 шт · 2 200 ₸</span></div>
+                <button class="dish__add" type="button">−</button>
+              </div>
+              <div class="dish">
+                <div class="dish__pic dish__pic--2">🍣</div>
+                <div class="dish__info"><b>Сет «Токио»</b><span>1 шт · 4 500 ₸</span></div>
+                <button class="dish__add" type="button">−</button>
+              </div>
+              <div class="total"><span>Итого</span><b>6 700 ₸</b></div>
+              <p class="hint">Доставка бесплатно при заказе от 5 000 ₸</p>
+              <button class="btn btn--primary btn--wide" type="button">Оформить</button>
+            </div>
+
+            <div class="screen screen--checkout" data-screen="checkout">
+              <p class="screen__hello">Оформление</p>
+              <label class="field"><span>Адрес</span><input value="ул. Абая 15, кв. 42" readonly></label>
+              <label class="field"><span>Телефон</span><input value="+7 701 234 56 78" readonly></label>
+              <label class="field"><span>Оплата</span><input value="Карта ···· 4417" readonly></label>
+              <div class="row"><span class="chip is-on">Курьером</span><span class="chip">Самовывоз</span></div>
+              <div class="total"><span>К оплате</span><b>6 700 ₸</b></div>
+              <button class="btn btn--primary btn--wide" type="button">Оплатить</button>
+            </div>
+
+            <div class="screen screen--track" data-screen="track">
+              <p class="screen__hello">Заказ № 2041</p>
+              <div class="track">
+                <div class="track__step is-done"><span></span>Заказ принят · 19:02</div>
+                <div class="track__step is-done"><span></span>Готовится · 19:07</div>
+                <div class="track__step is-on"><span></span>Курьер в пути · 19:24</div>
+                <div class="track__step"><span></span>Доставлен до 19:45</div>
+              </div>
+              <div class="courier">
+                <div class="courier__ava">А</div>
+                <div class="dish__info"><b>Аслан, 4.9 ★</b><span>Осталось 12 минут</span></div>
+              </div>
+              <button class="btn btn--ghost btn--wide" type="button">Позвонить курьеру</button>
+            </div>
+          </div>
+          <div class="screens__caption">
+            <h3 id="screenTitle">Экран 1. Знакомство</h3>
+            <p id="screenText">Первый запуск объясняет ценность приложения и содержит
+              одно главное действие — кнопку «Начать», чтобы не перегружать пользователя.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Пользовательский сценарий -->
+    <section class="flow" id="flow">
+      <h2 class="section-title">Пользовательский сценарий</h2>
+      <p class="section-sub">Пять шагов, которые проходит пользователь от входа до получения заказа.</p>
+      <ol class="steps">
+        <li><b>Выбор блюда</b><span>Каталог с категориями, поиском и карточкой блюда</span></li>
+        <li><b>Корзина</b><span>Изменение количества и итоговая сумма без перезагрузки</span></li>
+        <li><b>Оформление</b><span>Адрес, телефон и способ оплаты в одном экране</span></li>
+        <li><b>Отслеживание</b><span>Статусы заказа и время прибытия курьера</span></li>
+        <li><b>Получение</b><span>Оценка заказа и повторный заказ в одно нажатие</span></li>
+      </ol>
+    </section>
+
+    <!-- 5. Визуальный стиль -->
+    <section class="palette" id="palette">
+      <h2 class="section-title">Палитра и типографика</h2>
+      <p class="section-sub">Один акцентный цвет, нейтральная основа и крупная типографика.</p>
+      <div class="palette__layout">
+        <div class="swatches">
+          <div class="swatch"><span style="background:#ff6b35"></span><b>#FF6B35</b><i>Акцент</i></div>
+          <div class="swatch"><span style="background:#1f2937"></span><b>#1F2937</b><i>Текст</i></div>
+          <div class="swatch"><span style="background:#fff7f1"></span><b>#FFF7F1</b><i>Фон</i></div>
+          <div class="swatch"><span style="background:#2fb67c"></span><b>#2FB67C</b><i>Успех</i></div>
+        </div>
+        <div class="typo">
+          <p class="typo__h">Заголовок 32 / 700</p>
+          <p class="typo__m">Подзаголовок 20 / 600</p>
+          <p class="typo__t">Основной текст 15 / 400 — используется для описаний блюд
+            и подсказок. Межстрочный интервал 1,5 обеспечивает комфортное чтение
+            с экрана смартфона.</p>
+          <div class="typo__row">
+            <button class="btn btn--primary" type="button">Основная</button>
+            <button class="btn btn--ghost" type="button">Второстепенная</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Калькулятор доставки -->
+    <section class="calc" id="calc">
+      <h2 class="section-title">Калькулятор доставки</h2>
+      <p class="section-sub">Демонстрация интерактивного компонента: стоимость пересчитывается сразу.</p>
+      <div class="calc__box">
+        <label class="field">
+          <span>Сумма заказа, ₸</span>
+          <input type="number" id="orderSum" value="4500" min="0" step="100">
+        </label>
+        <label class="field">
+          <span>Расстояние, км</span>
+          <input type="number" id="distance" value="4" min="0" step="0.5">
+        </label>
+        <div class="calc__result">
+          <p>Стоимость доставки</p>
+          <b id="deliveryCost">350 ₸</b>
+          <small id="deliveryNote">300 ₸ + 50 ₸ за каждый километр</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Форма обратной связи -->
+    <section class="contact" id="contact">
+      <h2 class="section-title">Оставить заявку на макет</h2>
+      <p class="section-sub">Форма с проверкой данных на стороне браузера.</p>
+      <form class="form" id="feedbackForm" novalidate>
+        <label class="field">
+          <span>Имя</span>
+          <input type="text" id="nameInput" placeholder="Айгерим" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="emailInput" placeholder="name@mail.kz" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Комментарий</span>
+          <textarea id="messageInput" rows="3" placeholder="Что хотите изменить в макете?"></textarea>
+        </label>
+        <p class="form__error" id="formError" role="alert"></p>
+        <p class="form__ok" id="formOk"></p>
+        <button class="btn btn--primary btn--wide" type="submit">Отправить заявку</button>
+        <p class="hint">Всего сохранено заявок: <b id="savedCount">0</b></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <p><b>foodie.</b> Дизайн-проект мобильного приложения «Доставка еды»</p>
+      <p>Выполнил: студент группы ПО-252.3(г) · 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
+
